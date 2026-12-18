@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:5000
+
+### 1. Kiem tra trang thai API
+GET {{baseUrl}}/
+
+### 2. Nop bai hop le (202 Accepted)
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200363",
+  "answerText": "Day la bai lam hop le co do dai tren 40 ky tu de dat diem 8."
+}
+
+### 3. Nop bai voi priority = 3 (khan, 202 Accepted) - BT1
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200363",
+  "answerText": "Bai nop uu tien khan cap muc 3 voi noi dung day du.",
+  "priority": 3
+}
+
+### 4. Nop bai voi priority = 9 (sai, 400 Bad Request) - BT1
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200363",
+  "answerText": "Bai nop voi priority khong hop le.",
+  "priority": 9
+}
+
+### 5. Hoi trang thai bai da nop (200 OK)
+GET {{baseUrl}}/api/submissions/1001
+
+### 6. Hoi trang thai bai khong ton tai (404 Not Found)
+GET {{baseUrl}}/api/submissions/9999
+
+### 7. Nop bai thieu answerText (400 Bad Request) - Pha thu bat buoc
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "DTC245200363",
+  "answerText": ""
+}
+
+### 8. Nop bai JSON hong (400 Bad Request)
+POST {{baseUrl}}/api/submissions
+Content-Type: application/json
+
+{ abc
+
+### 9. Ghi chu ca tat RabbitMQ (docker stop edusubmit-rabbitmq)
+# Khi tat RabbitMQ roi gui POST /api/submissions hop le -> API tra 500 BrokerUnreachableException
+# vi Submission.Api khong ket noi duoc toi broker de day thong diep vao hang doi.
