@@ -8,7 +8,7 @@ GET {{web}}/health
 ### 2. Mong đợi: 200 "Healthy" – WebApi gọi được Backend (Unhealthy nếu Backend tắt)
 GET {{web}}/health/ready
 
-### 3. Mong đợi: 200 – cấu hình đang hiệu lực (runMode: appsettings.json / docker-compose / ...)
+### 3. Mong đợi: 200 – cấu hình đang hiệu lực (ví dụ: { "runMode": "appsettings.json", "someOtherConfig": "value" })
 GET {{web}}/api/config
 
 ### 4. Mong đợi: 200 – WebApi gọi Backend, elapsedMs nhỏ (vài chục ms)
